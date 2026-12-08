@@ -1,0 +1,145 @@
+{
+  "name": "Homework",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2aa8c4f3-0f68-4db8-a2a3-30ec2185ccba",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get data from both connected nodes by their exact node names\nconst students = $('Students').all().map(item => item.json);\nconst materials = $('Materials').all().map(item => item.json);\n\nconst results = [];\n\nfor (const student of students) {\n  // Find materials matching this student's exam (and level, if specified)\n  const matches = materials.filter(m => {\n    const examMatch = m.target_exam === student.target_exam;\n    const levelMatch = !m.level || !student.current_level || m.level === student.current_level;\n    return examMatch && levelMatch;\n  });\n\n  results.push({\n    json: {\n      student_name: student.name,\n      target_exam: student.target_exam,\n      current_level: student.current_level,\n      match_found: matches.length > 0,\n      matched_materials: matches.map(m => ({\n        material_name: m.material_name,\n        drive_link: m.drive_link\n      }))\n    }\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        0
+      ],
+      "id": "be4c4288-e83c-4acd-a4c0-c8a7a558cdc6",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QvoFux1EA2mKcjTyeXGlC9LbtJke7Hsm0XAK9kYE4LE",
+          "mode": "list",
+          "cachedResultName": "english_tutor_automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QvoFux1EA2mKcjTyeXGlC9LbtJke7Hsm0XAK9kYE4LE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2094913117,
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QvoFux1EA2mKcjTyeXGlC9LbtJke7Hsm0XAK9kYE4LE/edit#gid=2094913117"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4b25872c-0028-4074-9c90-9ec81edb1066",
+      "name": "Students",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MA6jpWYqDY382QOv",
+          "name": "Personal Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QvoFux1EA2mKcjTyeXGlC9LbtJke7Hsm0XAK9kYE4LE",
+          "mode": "list",
+          "cachedResultName": "english_tutor_automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QvoFux1EA2mKcjTyeXGlC9LbtJke7Hsm0XAK9kYE4LE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 132937308,
+          "mode": "list",
+          "cachedResultName": "Materials",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QvoFux1EA2mKcjTyeXGlC9LbtJke7Hsm0XAK9kYE4LE/edit#gid=132937308"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        0
+      ],
+      "id": "40733dcf-f821-465b-a8bf-b14fda177411",
+      "name": "Materials",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MA6jpWYqDY382QOv",
+          "name": "Personal Account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Students": {
+      "main": [
+        [
+          {
+            "node": "Materials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Materials": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d5f1731e-add5-4895-879b-137f4ce5c072",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30d579c91b5812aabc0ebd9cc1bfc736ed6f683e663603a5bfab0910211a5286"
+  },
+  "nodeGroups": [],
+  "id": "VO488NH6JstSl2Qk",
+  "tags": []
+}
